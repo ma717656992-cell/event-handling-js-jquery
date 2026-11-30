@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Login Page</title>
+
+    <!-- Link CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Login Page</h1>
+
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button id="vanillaBtn" class="vanilla">
+            Login (Vanilla JS)
+        </button>
+
+        <button id="jqueryBtn" class="jquery">
+            Login (jQuery)
+        </button>
+
+        <p id="message">Please enter your information.</p>
+    </div>
+
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        // Vanilla JavaScript
+        document.getElementById("vanillaBtn")
+            .addEventListener("click", function() {
+
+                let username = document.getElementById("username").value;
+
+                document.getElementById("message").textContent =
+                    "Welcome " + username + " (Vanilla JS)";
+        });
+
+        // jQuery
+        $("#jqueryBtn").on("click", function() {
+
+            let username = $("#username").val();
+
+            $("#message").text(
+                "Welcome " + username + " (jQuery)"
+            );
+        });
+    </script>
+
+</body>
+</html>
